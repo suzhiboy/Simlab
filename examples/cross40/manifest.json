@@ -1,0 +1,11 @@
+{
+  "id": "simlab.board.cross",
+  "name": "Cross 40",
+  "type": "board",
+  "version": "1.0.0",
+  "apiVersion": "1",
+  "entry": "board.json",
+  "dependencies": {
+    "simlab.mcu.stm32f103c8": "^1.0.0"
+  }
+}

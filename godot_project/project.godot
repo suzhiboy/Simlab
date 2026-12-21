@@ -1,0 +1,25 @@
+; Godot 4.3 .NET desktop.
+config_version=5
+
+[application]
+config/name="SimLab  ·  STM32F103 仿真工作台"
+run/max_fps=60
+run/main_scene="res://Main.tscn"
+config/features=PackedStringArray("4.3", "C#", "Forward Plus")
+
+[dotnet]
+project/assembly_name="SimLab"
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=760
+window/stretch/mode="disabled"
+
+[physics]
+common/physics_ticks_per_second=60
+3d/physics_engine="GodotPhysics3D"
+
+[rendering]
+renderer/rendering_method="forward_plus"
+rendering_device/driver.windows="vulkan"
+environment/defaults/default_clear_color=Color(0.047, 0.051, 0.059, 1)

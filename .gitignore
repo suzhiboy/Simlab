@@ -1,0 +1,27 @@
+# Toolchains, staged runtimes, build trees and local backups
+/.build-local/
+/.lib-transfer/
+/tools/godot/
+/build/
+/out/
+/cmake-build-*/
+/godot_project/obj/
+.godot/
+.vs/
+.idea/
+__pycache__/
+*.pyc
+*.pdb
+*.obj
+*.log
+*.zip
+*.7z
+.env
+.env.*
+!.env.example
+*.user
+*.suo
+/godot_project/bin/*.dll
+/godot_project/firmware/*
+!/godot_project/firmware/.gdignore
+/tests/bin/

@@ -1,0 +1,156 @@
+{
+  "version": 3,
+  "firmware": "res://firmware/exti_multi.elf",
+  "parts": [
+    [
+      1,
+      "button",
+      "按键 A",
+      "ffc656ff",
+      -20,
+      25,
+      0,
+      40,
+      65,
+      0,
+      0,
+      0,
+      [
+        -1,
+        -1
+      ]
+    ],
+    [
+      2,
+      "button",
+      "按键 B",
+      "ffc656ff",
+      0,
+      25,
+      0,
+      42,
+      66,
+      0,
+      0,
+      0,
+      [
+        -1,
+        -1
+      ]
+    ],
+    [
+      3,
+      "button",
+      "按键 C",
+      "ffc656ff",
+      20,
+      25,
+      0,
+      44,
+      67,
+      0,
+      0,
+      0,
+      [
+        -1,
+        -1
+      ]
+    ]
+  ],
+  "wires": [
+    [
+      1,
+      38,
+      40,
+      "GND",
+      2,
+      "56d5b4",
+      0.36,
+      0,
+      0,
+      false
+    ],
+    [
+      2,
+      26,
+      41,
+      "PA2",
+      2,
+      "56d5b4",
+      0.36,
+      0,
+      0,
+      false
+    ],
+    [
+      3,
+      38,
+      42,
+      "GND",
+      2,
+      "56d5b4",
+      0.36,
+      0,
+      0,
+      false
+    ],
+    [
+      4,
+      27,
+      43,
+      "PA3",
+      2,
+      "56d5b4",
+      0.36,
+      0,
+      0,
+      false
+    ],
+    [
+      5,
+      38,
+      44,
+      "GND",
+      2,
+      "56d5b4",
+      0.36,
+      0,
+      0,
+      false
+    ],
+    [
+      6,
+      28,
+      45,
+      "PA4",
+      2,
+      "56d5b4",
+      0.36,
+      0,
+      0,
+      false
+    ]
+  ],
+  "board": "STM32F103C8T6",
+  "lesson": -1,
+  "index": "res://firmware/exti_multi.debug.json",
+  "layout": {
+    "wiring": true,
+    "tags": true,
+    "library": true,
+    "steps": false,
+    "network": false,
+    "camera": [
+      0,
+      1.21,
+      1,
+      0,
+      0
+    ]
+  },
+  "debug": {
+    "points": [],
+    "watches": [],
+    "sha256": "364e20445080137ef730e623b976c3a9c6430fed269a32d35a8f1971bce58685"
+  }
+}

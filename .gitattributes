@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.exe binary
+*.dll binary
+*.elf binary
+*.bin binary
+# The debugger verifies compiler input byte-for-byte on all platforms.
+/firmware/*.c -text
+/godot_project/firmware/source/** -text

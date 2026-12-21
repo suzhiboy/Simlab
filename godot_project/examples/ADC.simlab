@@ -1,0 +1,40 @@
+{
+  "version": 3,
+  "board": "STM32F103C8T6",
+  "firmware": "res://firmware/adc_dimmer.elf",
+  "index": "res://firmware/adc_dimmer.debug.json",
+  "lesson": -1,
+  "layout": {
+    "wiring": true,
+    "tags": false,
+    "library": false,
+    "steps": false,
+    "network": false,
+    "camera": [
+      0,
+      1.41,
+      1,
+      0,
+      -18
+    ]
+  },
+  "debug": {
+    "sha256": "fdf331a954b0aff7799e6ac92473d86043bb979fbb3c05a5b63acf09e348cb37",
+    "points": [],
+    "watches": []
+  },
+  "parts": [
+    [1,"led","调光","ff703dff",-25,30,0,40,0,0,0,0,[-1,-1]],
+    [2,"pot","电位器","46adcdff",0,30,0,42,0,0,0,50,[-1,-1,-1]],
+    [3,"dmm","万用表","ffc04bff",30,30,0,45,0,0,0,0,[-1,-1]]
+  ],
+  "wires": [
+    [1,24,40,"PWM",0,"ffd25e",0.31,0,0,false],
+    [2,41,38,"GND",0,"475568",0.31,0,0,false],
+    [3,42,38,"GND",0,"475568",0.31,0,0,false],
+    [4,43,27,"PA3",0,"33d2b3",0.31,0,0,false],
+    [5,44,37,"3V3",0,"ff5653",0.31,0,0,false],
+    [6,43,45,"V",0,"ff9253",0.31,0,0,false],
+    [7,46,38,"COM",0,"475568",0.31,0,0,false]
+  ]
+}

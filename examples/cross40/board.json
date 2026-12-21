@@ -1,0 +1,13 @@
+{
+  "model": "dual20",
+  "units": "mm",
+  "pitch": 2.54,
+  "spacing": 20.32,
+  "size": [
+    53,
+    22
+  ],
+  "origin": "center",
+  "axis": "+X",
+  "led": "PC13-low"
+}

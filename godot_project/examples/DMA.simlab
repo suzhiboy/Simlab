@@ -1,0 +1,37 @@
+{
+  "version": 3,
+  "board": "STM32F103C8T6",
+  "firmware": "res://firmware/irq_dma.elf",
+  "index": "res://firmware/irq_dma.debug.json",
+  "lesson": -1,
+  "layout": {
+    "wiring": true,
+    "tags": false,
+    "library": false,
+    "steps": false,
+    "network": false,
+    "camera": [
+      0,
+      1.35,
+      1.12,
+      0,
+      0
+    ]
+  },
+  "debug": {
+    "sha256": "6f1da58ecef331fff04205f3592178c6b4b6e2144d2cb2d583e826c97c193fa1",
+    "points": [],
+    "watches": []
+  },
+  "parts": [
+    [1,"pot","电位器","46adcdff",0,30,0,40,0,0,0,50,[-1,-1,-1]],
+    [2,"dmm","万用表","ffc04bff",30,30,0,43,0,0,0,0,[-1,-1]]
+  ],
+  "wires": [
+    [1,40,38,"GND",0,"475568",0.31,0,0,false],
+    [2,41,27,"ADC1",0,"51bcbe",0.31,0,0,false],
+    [3,42,37,"3V3",0,"e76957",0.31,0,0,false],
+    [4,43,41,"V",0,"f5b443",0.31,0,0,false],
+    [5,44,38,"COM",0,"475568",0.31,0,0,false]
+  ]
+}

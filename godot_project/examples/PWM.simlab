@@ -1,0 +1,39 @@
+{
+  "version": 3,
+  "board": "STM32F103C8T6",
+  "firmware": "res://firmware/pwm_devices.elf",
+  "index": "res://firmware/pwm_devices.debug.json",
+  "lesson": -1,
+  "layout": {
+    "wiring": true,
+    "tags": false,
+    "library": false,
+    "steps": false,
+    "network": false,
+    "camera": [
+      0,
+      1.35,
+      1.12,
+      0,
+      0
+    ]
+  },
+  "debug": {
+    "sha256": "bdd4c55e7ffc457e659ad9f47546d16741fe3243db453215b666c5a031534145",
+    "points": [],
+    "watches": []
+  },
+  "parts": [
+    [1,"rgb","RGB","78bfffff",-15,25,0,40,0,0,0,0,[-1,-1,-1,-1]],
+    [2,"servo","舵机","3789e5ff",15,25,0,44,0,0,0,0,[-1,-1,-1]]
+  ],
+  "wires": [
+    [1,24,40,"R",0,"ed584a",0.31,0,0,false],
+    [2,25,41,"G",0,"49d997",0.31,0,0,false],
+    [3,26,42,"B",0,"438dff",0.31,0,0,false],
+    [4,38,43,"GND",0,"485875",0.31,0,0,false],
+    [5,30,44,"PWM",0,"ffb542",0.31,0,0,false],
+    [6,37,45,"V+",0,"f7655d",0.31,0,0,false],
+    [7,38,46,"V−",0,"485875",0.31,0,0,false]
+  ]
+}

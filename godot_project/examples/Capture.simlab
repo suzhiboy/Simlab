@@ -1,0 +1,41 @@
+{
+  "version": 3,
+  "firmware": "res://firmware/capture.elf",
+  "parts": [],
+  "wires": [
+    [
+      1,
+      24,
+      30,
+      "TIM2 → TIM3",
+      2,
+      "56d5b4",
+      0.36,
+      0,
+      0,
+      false
+    ]
+  ],
+  "board": "STM32F103C8T6",
+  "lesson": -1,
+  "index": "res://firmware/capture.debug.json",
+  "layout": {
+    "wiring": true,
+    "tags": true,
+    "library": true,
+    "steps": false,
+    "network": false,
+    "camera": [
+      0,
+      1.21,
+      1,
+      0,
+      0
+    ]
+  },
+  "debug": {
+    "points": [],
+    "watches": [],
+    "sha256": "330b8bebd14a139326054235eb7d704d9a32f21c56699afeac08ddc466c53874"
+  }
+}

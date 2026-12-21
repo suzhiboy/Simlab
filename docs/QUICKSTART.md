@@ -1,0 +1,28 @@
+# SimLab · 第一次点亮 LED / First blink
+
+Windows x64 · Vulkan · Run-Managed.cmd
+
+> 首次从源码使用，请先[构建工作台与固件](../README.md#从源码启动)。Build the bridge and example firmware first.
+
+1. 在欢迎页选「跳过」，按 F5 运行预编译示例。无需安装编译器。初次接线教程需要另装编译工具。
+2. 观察 PC13 板载灯。低电平点亮，约每 250 ms 虚拟时间翻转一次。串口交替显示 LED ON 和 LED OFF。
+3. Shift+F5 停止，Ctrl+Shift+S 另存到文档目录，Ctrl+O 重开。F1 → 中文 / EN 可随时切换，重启沿用选择。
+
+1. Launch Run-Managed.cmd. Select **中文 / EN** in the welcome dialog or F1 help. Advanced panels may fall back to Chinese.
+2. Select **Skip** and press F5 for the precompiled demo. No compiler required. The separate wiring tutorial needs the optional C tools.
+3. Watch PC13 toggle every 250 ms of virtual time. Low turns the LED on. Serial alternates between LED ON and LED OFF.
+4. Stop with Shift+F5. Save a copy in Documents with Ctrl+Shift+S. Reopen with Ctrl+O.
+
+![English workbench](English1000.png)
+
+## 开发板示例 / Board example
+
+在源码仓库根目录用 Python 3.9+ 检查随附的 Cross 40 包。第二条命令仅用于安装可信示例。
+From the checkout root, validate the bundled Cross 40 board using Python 3.9+. Run the second command only to install a trusted example.
+
+```powershell
+python tools/simpack.py check examples/cross40.simpack
+python tools/simpack.py install examples/cross40.simpack
+```
+
+重启，按 Ctrl+N 选择 Cross 40，确认 PC13 位于 J2.5。Restart, press Ctrl+N and select Cross 40. Check PC13 at J2.5. See [SIMPACK](SIMPACK.md).

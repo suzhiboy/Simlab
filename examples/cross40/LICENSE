@@ -1,0 +1,35 @@
+SimLab 非商业源码许可 1.0
+SimLab Noncommercial Source License 1.0
+
+Copyright (c) 2026 suzhiboy
+
+本许可适用于权利人拥有的 SimLab 原创代码、文档、图像、示例和
+Blue Pill、Cross 40 板包。第三方材料按其各自许可提供。未授予的权利保留。
+
+在保留版权及本许可全文并遵守以下限制的前提下，你可以为非商业目的
+查看、下载、复制、编译、运行和私下修改上述材料，用于学习、教学、
+研究或个人实验。可按 GitHub 服务条款在站内查看和派生仓库。
+未经权利人另行书面授权，不得另行分发原件或修改版。
+
+禁止任何商业用途，包括销售、收费服务、商业产品集成以及用于营利性
+业务的内部开发、培训或运营。免费提供不当然构成非商业用途。
+
+禁止使用 Anthropic Claude 系列模型或服务（含 Claude Code、API、
+第三方代理及集成）读取、索引、分析、处理、修改或生成涉及上述材料
+的内容。不得向其提交材料或片段，也不得将材料用于 Claude 的训练、
+微调、评测、检索增强或推理。不得委托他人代为进行上述行为。
+
+本许可不限制依法不可排除的权利，也不改变权利人按 GitHub 服务条款
+已授予的权利。不得据此对第三方软件附加限制或分发不兼容的组合程序。
+违反条款时，本许可授予的权限自动终止。在法律允许范围内，材料按
+现状提供，不作担保，权利人不承担使用产生的损失。
+
+English summary (the Chinese text controls)
+Original SimLab materials, including the Blue Pill and Cross 40 packages,
+are available for noncommercial study, teaching, research and personal
+experiments only. Keep the copyright and license. Local builds and private
+modifications are allowed. No commercial use. No use by or with Anthropic
+Claude, including Claude Code, APIs, integrations, training or inference.
+No redistribution without separate written permission, except rights
+already granted under GitHub's terms. Third-party terms and mandatory
+statutory rights remain unaffected. Provided as is, without warranty.

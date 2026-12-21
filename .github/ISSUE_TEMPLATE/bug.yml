@@ -1,0 +1,24 @@
+name: 缺陷报告 / Bug report
+description: 记录实验、接线和复现步骤。请勿提交敏感信息。
+title: "[Bug] "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: 版本、系统和显卡 / Version, OS and GPU
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      description: 请注明实验名称、引脚接法和操作顺序，移除私人路径。
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: 预期与实际结果 / Expected and actual results
+      description: 可附脱敏后的波形、串口输出或截图。
+    validations:
+      required: true

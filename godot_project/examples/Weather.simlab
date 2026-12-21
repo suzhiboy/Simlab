@@ -1,0 +1,42 @@
+{
+  "version": 3,
+  "board": "STM32F103C8T6",
+  "firmware": "res://firmware/weather.elf",
+  "index": "res://firmware/weather.debug.json",
+  "lesson": -1,
+  "layout": {
+    "wiring": true,
+    "tags": false,
+    "library": false,
+    "steps": false,
+    "network": false,
+    "camera": [
+      0,
+      1.4,
+      0.82,
+      0,
+      0
+    ]
+  },
+  "debug": {
+    "sha256": "773147c36529a7006d976bcb3043275f8680d98b48a3e422b742fcfd634a3447",
+    "points": [],
+    "watches": []
+  },
+  "parts": [
+    [1,"sht","温湿度","52bb9aff",15,-30,0,40,0,0,0,6625,[-1,-1,-1,-1]],
+    [2,"oled","OLED","5cddffff",-5,35,0,44,0,0,0,0,[-1,-1,-1,-1,-1,-1]]
+  ],
+  "wires": [
+    [1,19,40,"3V3",0,"ff645b",0.31,0,0,false],
+    [2,18,41,"GND",0,"59718a",0.31,0,0,false],
+    [3,13,42,"SCL",0,"ffba40",0.31,0,0,false],
+    [4,14,43,"SDA",0,"57ddc8",0.31,0,0,false],
+    [5,27,44,"DC",0,"f775c6",0.31,0,0,false],
+    [6,28,45,"CS",0,"ae89f2",0.31,0,0,false],
+    [7,29,46,"SCK",0,"ffbd41",0.31,0,0,false],
+    [8,31,47,"MOSI",0,"5ddfba",0.31,0,0,false],
+    [9,37,48,"VCC",0,"ee675e",0.31,0,0,false],
+    [10,38,49,"GND",0,"5d758c",0.31,0,0,false]
+  ]
+}

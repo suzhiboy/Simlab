@@ -1,0 +1,114 @@
+{
+  "version": 3,
+  "firmware": "res://firmware/blink_uart.elf",
+  "parts": [
+    [
+      1,
+      "led",
+      "PC13 指示灯",
+      "ff703dff",
+      -10,
+      25,
+      0,
+      40,
+      0,
+      0,
+      0,
+      0,
+      [
+        -1,
+        -1
+      ]
+    ],
+    [
+      2,
+      "probe",
+      "数字探针",
+      "49e2faff",
+      10,
+      25,
+      0,
+      42,
+      0,
+      0,
+      0,
+      0,
+      [
+        -1
+      ]
+    ]
+  ],
+  "wires": [
+    [
+      1,
+      37,
+      40,
+      "3V3",
+      0,
+      "ff7264",
+      0.32,
+      0,
+      0,
+      false
+    ],
+    [
+      2,
+      21,
+      41,
+      "PC13",
+      2,
+      "56d5b4",
+      0.42,
+      0,
+      0,
+      false
+    ],
+    [
+      3,
+      41,
+      42,
+      "探针",
+      1,
+      "56d5b4",
+      0.32,
+      0,
+      0,
+      false
+    ]
+  ],
+  "board": "STM32F103C8T6",
+  "lesson": -1,
+  "index": "res://firmware/blink_uart.debug.json",
+  "layout": {
+    "wiring": true,
+    "tags": true,
+    "library": true,
+    "steps": false,
+    "network": true,
+    "camera": [
+      0,
+      1.21,
+      1,
+      0,
+      0
+    ]
+  },
+  "debug": {
+    "sha256": "e9ad3dc516c19772264f4b2bc6dce5027485a7939ef59f8664dbb3bc4a55775c",
+    "points": [
+      [
+        134217860,
+        "blink_uart.c",
+        62
+      ]
+    ],
+    "watches": [
+      [
+        "blink_count",
+        536870912,
+        4,
+        false
+      ]
+    ]
+  }
+}

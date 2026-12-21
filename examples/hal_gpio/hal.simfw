@@ -1,0 +1,5 @@
+{
+    "sources": ["hal_blink.c"],
+    "startup": "custom",
+    "hal_gpio": true
+}

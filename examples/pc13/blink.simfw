@@ -1,0 +1,7 @@
+{
+    "sources": ["main.c", "drivers/led.c"],
+    "headers": ["include/led.h"],
+    "include_dirs": ["include"],
+    "defines": ["TICKS_PER_MS=8000"],
+    "startup": "main"
+}

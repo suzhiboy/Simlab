@@ -1,0 +1,37 @@
+{
+  "version": 3,
+  "board": "STM32F103C8T6",
+  "firmware": "res://firmware/uart_digit.elf",
+  "index": "res://firmware/uart_digit.debug.json",
+  "lesson": -1,
+  "layout": {
+    "wiring": true,
+    "tags": false,
+    "library": false,
+    "steps": false,
+    "network": false,
+    "camera": [
+      0,
+      1.38,
+      1.1,
+      0,
+      0
+    ]
+  },
+  "debug": {
+    "sha256": "a9457517b851edadf5542e681a9d8bb8017a924c9285e9bff9c8806d7fa25df3",
+    "points": [],
+    "watches": []
+  },
+  "parts": [[1,"digit","共阴数码管","ff3925ff",0,25,0,40,0,0,0,0,[-1,-1,-1,-1,-1,-1,-1,-1]]],
+  "wires": [
+    [1,24,40,"a",0,"f96257",0.31,0,0,false],
+    [2,25,41,"b",0,"ff9e40",0.31,0,0,false],
+    [3,26,42,"c",0,"ffd25e",0.31,0,0,false],
+    [4,27,43,"d",0,"3dcc9f",0.31,0,0,false],
+    [5,28,44,"e",0,"53bfff",0.31,0,0,false],
+    [6,29,45,"f",0,"948aff",0.31,0,0,false],
+    [7,30,46,"g",0,"d285fd",0.31,0,0,false],
+    [8,38,47,"GND",0,"475568",0.31,0,0,false]
+  ]
+}

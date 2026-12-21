@@ -1,0 +1,11 @@
+[configuration]
+entry_symbol = "simbridge_library_init"
+compatibility_minimum = "4.3"
+reloadable = false
+
+[libraries]
+windows.x86_64 = "res://bin/simbridge.dll"
+windows.arm64 = "res://bin/simbridge.dll"
+linux.x86_64 = "res://bin/simbridge.so"
+linux.arm64 = "res://bin/simbridge.so"
+macos = "res://bin/simbridge.dylib"
