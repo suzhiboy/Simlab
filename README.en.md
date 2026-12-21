@@ -1,6 +1,7 @@
-<p align="center"><img src="docs/SimLab.png" width="640" alt="SimLab"></p>
+<p align="center"><img src="docs/SimLab.png" width="360" alt="SimLab"></p>
 
-<p align="center"><strong>Wire a Blue Pill in 3D, step through C, and trace the signals on its pins.</strong></p>
+<p align="center"><strong>Wire a virtual breadboard on Windows, run STM32F103 firmware and find where a signal drops out.</strong><br>
+Compare C breakpoints with pin traces in one 3D workbench. Pull a jumper to reproduce a fault.</p>
 
 <p align="center">
   <a href="https://github.com/suzhiboy/STM32-Native-Lab/releases/tag/v0.33.2"><img alt="Installer v0.33.2" src="https://img.shields.io/badge/installer-v0.33.2-287e73?style=flat-square"></a>
@@ -10,46 +11,55 @@
   <a href="LICENSE"><img alt="GPL-2.0-only" src="https://img.shields.io/badge/license-GPL--2.0--only-57616c?style=flat-square"></a>
 </p>
 
-<p align="center"><a href="README.md">简体中文</a> · <strong>English</strong></p>
+<p align="center"><a href="README.zh-CN.md">简体中文</a> · <strong><a href="https://github.com/suzhiboy/STM32-Native-Lab/releases/download/v0.33.2/SimLab-Setup-x64.exe">Download for Windows</a></strong> · <a href="#demo">30-second demo</a> · <a href="HANDBOOK.md">Handbook (中文)</a> · <a href="#build">Build from source</a></p>
 
-[Download installer](https://github.com/suzhiboy/STM32-Native-Lab/releases) · [Build on Windows](#build-on-windows) · [First blink](docs/QUICKSTART.md) · [Handbook (中文)](HANDBOOK.md) · [Report a bug](https://github.com/suzhiboy/STM32-Native-Lab/issues)
+![SimLab running STM32 input capture, removing the jumper and comparing PA0 and PA6](docs/SimLab-Capture.gif)
 
-![SimLab showing a Blue Pill and live pin activity](docs/English1600.png)
+**Windows 10/11 x64 · 139 MiB · Vulkan required.** The installer includes the runtime, C compiler and code completion. It’s unsigned. Open PowerShell in your download folder and run `Get-FileHash .\SimLab-Setup-x64.exe -Algorithm SHA256`. Compare the hash with the [release page](https://github.com/suzhiboy/STM32-Native-Lab/releases/tag/v0.33.2). If it matches, run the installer, choose an empty writable folder and launch SimLab from Start.
 
-## Build your own community plugins
+> Godot 4.3 .NET renders the scene, C# tracks connections, and C++ and Unicorn execute ARM firmware. Use SimLab to debug digital signals and firmware logic. Virtual time uses a fixed instruction budget and peripheral coverage is partial. Verify electrical behavior and exact timing on hardware.
 
-**Want to see your board in SimLab?** Start with the [Slate 40 example](examples/model.py), swap in your 3D model, map the header pins, and build a `.simpack`. Install it offline in the extension manager, restart SimLab, and select your board in **New Project**.
+## Three shortcuts for debugging firmware
 
-You can also design a lab around existing component templates and include wiring instructions and troubleshooting tips. Plugins use declarative data packages and run no third-party scripts. [Creator guide (中文)](docs/CREATOR.md) · [Package format (中文)](docs/SIMPACK.md)
+- Skip toolchain setup. Open a bundled lab and press **F5**.
+- Serial output stopped? Use **F12** to check whether the signal reached the input.
+- Wondering how far the interrupt handler got? Set a breakpoint with **F9** instead of rebuilding with extra logging.
 
-**If you like SimLab, give it a ⭐ Star on GitHub to help others discover it.**
+<a id="demo"></a>
 
-## What happens when you pull a wire?
+## 30-second demo: Does the timer stop when you pull a jumper?
 
-Open **Input Capture** and connect **PA0** to **PA6**. PA0 generates a 1 kHz PWM signal. Press **F5** and watch the serial terminal. The timer should measure **1,000 µs** between rising edges.
+1. **Open the experiment library** and search for `PA6`. The [input capture example](godot_project/examples/Capture.simlab) already connects PA0 to PA6.
+2. **Press F5.** The serial terminal prints `1000 us`. PA0 generates a 1 kHz PWM signal, so PA6 sees rising edges one millisecond apart.
+3. **Stop with Shift+F5.** In wiring mode, select the jumper and press Delete. Run again with F5. The terminal stops reporting new periods. Press F12 in the 3D scene. PA0 still toggles but PA6 no longer sees matching edges. Check the connection first.
 
-Stop with **Shift+F5**, remove the jumper and run again. The readings disappear. Compare the two pins in the logic analyzer. Which one is still toggling?
+| Workspace | Try this | When it helps |
+| --- | --- | --- |
+| 3D breadboard | Toggle wiring mode with F7, select an LED and open automatic routing | Check which GPIO drives the LED without hunting through a pinout |
+| Logic analyzer | Press F12 and measure the period with cursors | When the terminal goes quiet, check whether the signal reached the input |
+| C editor | Set a breakpoint with F9, pause with F6 and step one instruction with F11 | Inspect the [capture interrupt handler](firmware/capture.c) without adding print statements |
 
-| 3D workbench | Logic analyzer |
-| --- | --- |
-| ![Breadboard and jumper wires](docs/breadboard.png) | ![Four digital traces](docs/analyzer.png) |
-| Press **F7** to add parts, then place the board and try automatic routing. | Press **F12** in the scene to compare edges and measure pulse widths with cursors. |
+<details>
+<summary>Explore all 15 experiments</summary>
 
-## Explore the lab
+- **Buttons and interrupts** — Button-controlled LED, blink rate, software debouncing, external interrupt, [dual buttons](docs/DUAL_DEMO.md), three interrupt lines.
+- **Timers and sampling** — [Input capture](docs/SIMULATION23.md), RGB and servo control, analog dimming, DMA sampling and copying, continuous sampling.
+- **Displays and input** — Onboard LED and probe, serial seven-segment display, matrix keypad, temperature and humidity on OLED.
 
-| Topic | Try it |
-| --- | --- |
-| GPIO and interrupts | [Troubleshoot two buttons](docs/DUAL_DEMO.md) or [compare three interrupt lines](docs/SIMULATION23.md). |
-| Timers and sampling | Inspect the [input capture firmware](firmware/capture.c) or [ADC dimmer](firmware/adc_dimmer.c). |
-| C debugging | Open the [multi-file example](examples/pc13). Pause with **F8**, toggle a breakpoint with **F9** and step with **F11**. |
-| Custom hardware | Explore the [board package format](docs/SIMPACK.md) and [component guide](docs/CREATOR.md). |
+</details>
 
-## Build on Windows
+## Community plugins: bring your own board layout
 
-**Windows 10/11 x64** · [Download the full installer](https://github.com/suzhiboy/STM32-Native-Lab/releases/download/v0.33.2/SimLab-Setup-x64.exe). Requires Vulkan. The installer is unsigned. Verify SHA-256 on the release page. For source builds, follow the steps below.
+Install [Cross 40](examples/cross40.simpack) offline in the extension manager. Restart SimLab and select it in **New Project**. PC13 moves from J2.2 on the Blue Pill to J2.5 on Cross 40. Where would you connect the LED to run the same blink firmware?
 
-1. Prepare Windows x64 with Vulkan drivers, PowerShell 7, Python 3.9+, CMake 3.22+, Ninja, a C++20 compiler and the Arm GNU Toolchain. Put `arm-none-eabi-gcc` and `arm-none-eabi-objcopy` on your PATH.
-2. Prepare compatible x64 builds of Unicorn 2 and libelf, plus a Godot 4.3-compatible godot-cpp checkout. Adjust the paths below and run from the repository root.
+Adapt the [Slate 40 example](examples/model.py) to change the 3D model and pin mapping without rebuilding SimLab. The loader reads declarative `.simpack` data and runs no third-party scripts. Board layouts use existing MCU models. [Creator guide (中文)](docs/CREATOR.md) · [Package format (中文)](docs/SIMPACK.md)
+
+<a id="build"></a>
+
+<details>
+<summary><strong>Build from source on Windows x64</strong></summary>
+
+Install PowerShell 7, Python 3.9+, CMake 3.22+, Ninja, a C++20 compiler and the Arm GNU Toolchain. Put `arm-none-eabi-gcc` and `arm-none-eabi-objcopy` on PATH. Prepare matching x64 builds of Unicorn 2 and libelf and a Godot 4.3-compatible godot-cpp checkout. [Dependency sources](https://github.com/suzhiboy/STM32-Native-Lab/releases/tag/v0.33.2) are available. Adjust these paths and run from the repository root.
 
 ```powershell
 python -m pip install -r tools/requirements-debug.txt
@@ -61,17 +71,14 @@ cmake --build build --parallel
 ctest --test-dir build --output-on-failure
 ```
 
-3. Check for `simbridge.dll` and its dependencies in `godot_project/bin/`. Dynamic LLVM-MinGW builds may also need `libc++.dll` and `libunwind.dll`. Check for ELF, BIN and debug JSON files in `godot_project/firmware/`.
-4. Extract the x64 .NET 8 SDK into `.build-local/dotnet/` and Godot 4.3 .NET into `.build-local/Godot_v4.3-stable_mono_win64/`. Keep the console executable and GodotSharp folder together. Double-click [Run-Managed.cmd](Run-Managed.cmd). Choose **中文 / EN** on the welcome screen or in **F1** help.
+Check for `simbridge.dll` and its dependencies in `godot_project/bin/` and ELF, BIN and debug indexes in `godot_project/firmware/`. Extract the x64 .NET 8 SDK into `.build-local/dotnet/` and Godot 4.3 .NET into `.build-local/Godot_v4.3-stable_mono_win64/`. Keep the GodotSharp folder intact. Double-click [Run-Managed.cmd](Run-Managed.cmd) and select English on the welcome screen or in F1 help.
 
-## Simulation scope
+</details>
 
-SimLab includes 15 experiments. C# manages sessions and wiring, Godot renders the workbench, and C++ and Unicorn execute ARM firmware. The CPU uses a fixed instruction budget per unit of virtual time. Peripheral support is partial. Use a physical board to validate electrical behavior and hardware timing.
+## License and contributions
 
-## License and compatibility
+© 2026 suzhiboy. Original code, documentation, artwork, examples and the Blue Pill and Cross 40 packs use [GPL-2.0-only](LICENSE). Third-party components retain their own licenses. Both packs were rebuilt for v0.33.2. If your project pins an older checksum, keep the previous environment and [back up your project](docs/PROJECT_FORMAT.md).
 
-Copyright © 2026 suzhiboy. SimLab code, documentation, artwork, examples and both original board packs are licensed under [GPL-2.0-only](LICENSE). Commercial use, modification and redistribution are permitted under GPLv2. Third-party components retain their respective licenses.
+[Contribute](CONTRIBUTING.md) · [Report an issue](https://github.com/suzhiboy/STM32-Native-Lab/issues) · [Security](SECURITY.md)
 
-The public Blue Pill and Cross 40 packages have different checksums from the local trial versions. Keep the original environment and files if your project pins an older checksum.
-
-[Project recovery](docs/PROJECT_FORMAT.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+If SimLab helped you track down a misplaced jumper, please [give it a star on GitHub](https://github.com/suzhiboy/STM32-Native-Lab). ⭐
