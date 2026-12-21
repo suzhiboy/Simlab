@@ -16,6 +16,14 @@
 
 ![SimLab showing a Blue Pill and live pin activity](docs/English1600.png)
 
+## Build your own community plugins
+
+**Want to see your board in SimLab?** Start with the [Slate 40 example](examples/model.py), swap in your 3D model, map the header pins, and build a `.simpack`. Install it offline in the extension manager, restart SimLab, and select your board in **New Project**.
+
+You can also design a lab around existing component templates and include wiring instructions and troubleshooting tips. Plugins use declarative data packages and run no third-party scripts. [Creator guide (中文)](docs/CREATOR.md) · [Package format (中文)](docs/SIMPACK.md)
+
+**If you like SimLab, give it a ⭐ Star on GitHub to help others discover it.**
+
 ## What happens when you pull a wire?
 
 Open **Input Capture** and connect **PA0** to **PA6**. PA0 generates a 1 kHz PWM signal. Press **F5** and watch the serial terminal. The timer should measure **1,000 µs** between rising edges.
