@@ -1,8 +1,16 @@
-# SimLab · STM32 Native Lab
+<p align="center"><img src="docs/SimLab.png" width="640" alt="SimLab"></p>
 
-**在 3D 面包板上接线，运行 STM32F103 固件，沿着波形找到对应的 C 代码。**
+<p align="center"><strong>在 3D 面包板上接线，运行 STM32F103 固件，沿着波形找到对应的 C 代码。</strong></p>
 
-A Windows desktop lab for STM32F103. Wire a Blue Pill, run ARM firmware, step through C and inspect digital signals.
+<p align="center">
+  <a href="https://github.com/suzhiboy/STM32-Native-Lab/releases/tag/v0.33.1"><img alt="Source v0.33.1" src="https://img.shields.io/badge/source-v0.33.1-287e73?style=flat-square"></a>
+  <img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-316899?style=flat-square">
+  <img alt="STM32F103" src="https://img.shields.io/badge/MCU-STM32F103-394653?style=flat-square">
+  <img alt="Godot 4.3 .NET" src="https://img.shields.io/badge/Godot-4.3%20.NET-416d91?style=flat-square">
+  <a href="LICENSE"><img alt="Noncommercial" src="https://img.shields.io/badge/license-noncommercial-57616c?style=flat-square"></a>
+</p>
+
+<p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
 
 [源码版本](https://github.com/suzhiboy/STM32-Native-Lab/releases) · [构建指南](#从源码启动) · [首次点灯 / First blink](docs/QUICKSTART.md) · [完整手册](HANDBOOK.md) · [参与开发](CONTRIBUTING.md)
 
