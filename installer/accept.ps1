@@ -21,9 +21,9 @@ function Invoke-SilentPackage([string]$File, [string]$Options) {
 $sample = "$dir\保留.simlab"
 $hash = (Get-FileHash godot_project/examples/PC13.simlab).Hash
 try {
-    foreach ($version in '0.33.0','0.33.1') {
+    foreach ($version in '0.33.1','0.33.2') {
         & "$PSScriptRoot\build.ps1" -Trial -Version $version
-        if ($version -eq '0.33.0') {
+        if ($version -eq '0.33.1') {
             Invoke-SilentPackage $setup "/DIR=""$dir"" /TASKS=desktop,associate"
             Copy-Item godot_project/examples/PC13.simlab $sample
         } else {

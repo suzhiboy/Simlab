@@ -3,16 +3,16 @@
 <p align="center"><strong>Wire a Blue Pill in 3D, step through C, and trace the signals on its pins.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/suzhiboy/STM32-Native-Lab/releases/tag/v0.33.1"><img alt="Source v0.33.1" src="https://img.shields.io/badge/source-v0.33.1-287e73?style=flat-square"></a>
+  <a href="https://github.com/suzhiboy/STM32-Native-Lab/releases/tag/v0.33.2"><img alt="Installer v0.33.2" src="https://img.shields.io/badge/installer-v0.33.2-287e73?style=flat-square"></a>
   <img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-316899?style=flat-square">
   <img alt="STM32F103" src="https://img.shields.io/badge/MCU-STM32F103-394653?style=flat-square">
   <img alt="Godot 4.3 .NET" src="https://img.shields.io/badge/Godot-4.3%20.NET-416d91?style=flat-square">
-  <a href="LICENSE"><img alt="Noncommercial" src="https://img.shields.io/badge/license-noncommercial-57616c?style=flat-square"></a>
+  <a href="LICENSE"><img alt="GPL-2.0-only" src="https://img.shields.io/badge/license-GPL--2.0--only-57616c?style=flat-square"></a>
 </p>
 
 <p align="center"><a href="README.md">简体中文</a> · <strong>English</strong></p>
 
-[Source release](https://github.com/suzhiboy/STM32-Native-Lab/releases) · [Build on Windows](#build-on-windows) · [First blink](docs/QUICKSTART.md) · [Handbook (中文)](HANDBOOK.md) · [Report a bug](https://github.com/suzhiboy/STM32-Native-Lab/issues)
+[Download installer](https://github.com/suzhiboy/STM32-Native-Lab/releases) · [Build on Windows](#build-on-windows) · [First blink](docs/QUICKSTART.md) · [Handbook (中文)](HANDBOOK.md) · [Report a bug](https://github.com/suzhiboy/STM32-Native-Lab/issues)
 
 ![SimLab showing a Blue Pill and live pin activity](docs/English1600.png)
 
@@ -46,7 +46,7 @@ Stop with **Shift+F5**, remove the jumper and run again. The readings disappear.
 
 ## Build on Windows
 
-**v0.33.1 is a source preview.** No installer, native DLLs or prebuilt firmware are included. The desktop app supports Chinese and English. Most technical guides are in Chinese.
+**Windows 10/11 x64** · [Download the full installer](https://github.com/suzhiboy/STM32-Native-Lab/releases/download/v0.33.2/SimLab-Setup-x64.exe). Requires Vulkan. The installer is unsigned. Verify SHA-256 on the release page. For source builds, follow the steps below.
 
 1. Prepare Windows x64 with Vulkan drivers, PowerShell 7, Python 3.9+, CMake 3.22+, Ninja, a C++20 compiler and the Arm GNU Toolchain. Put `arm-none-eabi-gcc` and `arm-none-eabi-objcopy` on your PATH.
 2. Prepare compatible x64 builds of Unicorn 2 and libelf, plus a Godot 4.3-compatible godot-cpp checkout. Adjust the paths below and run from the repository root.
@@ -70,7 +70,7 @@ SimLab includes 15 experiments. C# manages sessions and wiring, Godot renders th
 
 ## License and compatibility
 
-[Noncommercial source license](LICENSE). **Commercial use and processing project materials with Claude or Claude Code are prohibited.** Third-party dependencies retain their own licenses. This release does not grant permission to redistribute combined binaries.
+Copyright © 2026 suzhiboy. SimLab code, documentation, artwork, examples and both original board packs are licensed under [GPL-2.0-only](LICENSE). Commercial use, modification and redistribution are permitted under GPLv2. Third-party components retain their respective licenses.
 
 The public Blue Pill and Cross 40 packages have different checksums from the local trial versions. Keep the original environment and files if your project pins an older checksum.
 

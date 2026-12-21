@@ -3,16 +3,16 @@
 <p align="center"><strong>在 3D 面包板上接线，运行 STM32F103 固件，沿着波形找到对应的 C 代码。</strong></p>
 
 <p align="center">
-  <a href="https://github.com/suzhiboy/STM32-Native-Lab/releases/tag/v0.33.1"><img alt="Source v0.33.1" src="https://img.shields.io/badge/source-v0.33.1-287e73?style=flat-square"></a>
+  <a href="https://github.com/suzhiboy/STM32-Native-Lab/releases/tag/v0.33.2"><img alt="Installer v0.33.2" src="https://img.shields.io/badge/installer-v0.33.2-287e73?style=flat-square"></a>
   <img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-316899?style=flat-square">
   <img alt="STM32F103" src="https://img.shields.io/badge/MCU-STM32F103-394653?style=flat-square">
   <img alt="Godot 4.3 .NET" src="https://img.shields.io/badge/Godot-4.3%20.NET-416d91?style=flat-square">
-  <a href="LICENSE"><img alt="Noncommercial" src="https://img.shields.io/badge/license-noncommercial-57616c?style=flat-square"></a>
+  <a href="LICENSE"><img alt="GPL-2.0-only" src="https://img.shields.io/badge/license-GPL--2.0--only-57616c?style=flat-square"></a>
 </p>
 
 <p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
 
-[源码版本](https://github.com/suzhiboy/STM32-Native-Lab/releases) · [构建指南](#从源码启动) · [首次点灯 / First blink](docs/QUICKSTART.md) · [完整手册](HANDBOOK.md) · [参与开发](CONTRIBUTING.md)
+[下载完整版](https://github.com/suzhiboy/STM32-Native-Lab/releases) · [构建指南](#从源码启动) · [首次点灯 / First blink](docs/QUICKSTART.md) · [完整手册](HANDBOOK.md) · [参与开发](CONTRIBUTING.md)
 
 ![SimLab 的 Blue Pill 3D 开发板和引脚波形](docs/English1600.png)
 
@@ -42,7 +42,7 @@
 
 ## 从源码启动
 
-**v0.33.1 是源码预览版。** 不包含 Windows 安装包、预编译 DLL 或固件。Source only. Build the native bridge and firmware before launching.
+**Windows 10/11 x64** · [下载完整版安装包](https://github.com/suzhiboy/STM32-Native-Lab/releases/download/v0.33.2/SimLab-Setup-x64.exe)。需支持 Vulkan，安装包未签名，请在发布页核对 SHA-256。自行构建请按以下步骤操作。
 
 1. 在 Windows x64 上准备 Vulkan 驱动、PowerShell 7、Python、CMake、Ninja、C++20 编译器、Unicorn 2、libelf、godot-cpp 和 Arm GNU Toolchain。安装调试依赖 `python -m pip install -r tools/requirements-debug.txt`。
 2. 按[原生构建步骤](HANDBOOK.md#从源码编译)配置依赖并运行 CMake 和 CTest。确认生成了 `godot_project/bin/simbridge.dll`、所需运行库与 `godot_project/firmware/` 中的 ELF、BIN 和调试索引。
@@ -50,7 +50,7 @@
 
 ## 使用许可
 
-[非商业源码许可](LICENSE) · Source available · **禁止商用，禁止使用 Claude 或 Claude Code 处理项目内容。** 第三方依赖保留各自许可。公开源码不授予分发与 Unicorn 等依赖组合构建产物的权利。
+Copyright © 2026 suzhiboy。SimLab 原创代码、文档、图像、示例及两个内置板包采用 [GPL-2.0-only](LICENSE)，允许商业使用、修改和再分发，须遵守 GPLv2。第三方组件保留各自许可。
 
 公开版的两个板包已按本许可重新打包，摘要与本地试用版不同。请保留旧版环境和原工程，带有旧板包摘要锁定的工程可能无法直接打开。
 

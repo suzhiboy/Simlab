@@ -17,4 +17,4 @@ python tests/simpack_test.py
 
 - 附上版本、Windows 和显卡驱动、最短步骤、预期与实测。说明使用预编译还是自行编译的固件。隐藏姓名、目录和串口敏感数据。
 - 从 main 建短分支，先补回归。遵守 [AGENTS.md](AGENTS.md) 和 [DESIGN.md](DESIGN.md)。运行 ./tests/verify.ps1 -Vulkan，记录 CSHARP_PASS。原生变更另附 CTest、部署 DLL 对比。界面变更附两种窗口截图。
-- 一次提交只解决一个问题。说明兼容性、风险和回退方法。提交自己有权提供的内容。请遵守[源码许可](LICENSE)，不得使用 Claude 或 Claude Code 处理项目内容。
+- 一次提交只解决一个问题。说明兼容性、风险和回退方法。提交自己有权提供的内容。贡献须按 [GPL-2.0-only](LICENSE) 提供。

@@ -1,0 +1,19 @@
+SimLab 0.33.2 | Copyright (c) 2026 suzhiboy
+SPDX-License-Identifier: GPL-2.0-only
+
+SimLab is free software under version 2 of the GNU General Public License.
+There is no warranty, including merchantability or fitness for a particular
+purpose. See LICENSE for terms. Third-party software retains its own terms.
+
+Source, build scripts and dependency sources / 源码、构建脚本及依赖源码
+https://github.com/suzhiboy/STM32-Native-Lab/releases/tag/v0.33.2
+Download the source archive and SimLab-0.33.2-dependencies.zip together.
+
+Unicorn Engine 2.1.4 (GPLv2) - notices/COPYING
+Michael Riepe's libelf 0.8.13 (LGPL 2 or later) - notices/COPYING.LIB
+Godot 4.3 and godot-cpp - notices/LICENSE.txt, COPYRIGHT.txt, godot-cpp.md
+LLVM-MinGW - .build-local/llvm/LICENSE.TXT and notices/{ffi,mingw,pthreads}.txt
+.NET 8 - .build-local/dotnet/LICENSE.txt and ThirdPartyNotices.txt
+Python 3.13 - .build-local/python/LICENSE.txt
+pyelftools - notices/pyelftools.txt
+CMSIS, STM32 device headers and HAL - licenses in .build-local/hal-sdk

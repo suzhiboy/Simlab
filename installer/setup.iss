@@ -2,7 +2,7 @@
 #error Payload directory required
 #endif
 #ifndef Version
-#define Version "0.33.1"
+#define Version "0.33.2"
 #endif
 [Setup]
 #ifdef Trial

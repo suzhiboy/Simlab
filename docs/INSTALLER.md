@@ -14,7 +14,7 @@
 - python313.zip 为 CPython 3.13.12 embeddable amd64，哈希见 installer/bundle.py。py 目录提供 pyelftools 0.33 和许可。
 - llvm-mingw-20251104-ucrt-x86_64 和 tools/setup-hal.ps1 生成的 hal-sdk。
 
-在仓库根目录依次运行以下命令。验收使用独立的测试应用标识、扩展名和快捷方式，安装 0.33.0 后升级至 0.33.1，检查打开工程、编译、调试和卸载。安装包在 .build-local 中，不提交二进制。
+在仓库根目录依次运行以下命令。验收使用独立的测试应用标识、扩展名和快捷方式，安装 0.33.1 后升级至 0.33.2，检查打开工程、编译、调试和卸载。安装包在 .build-local 中，不提交二进制。
 
 ```powershell
 ./tests/verify.ps1 -Vulkan
@@ -22,4 +22,4 @@
 ./installer/build.ps1
 ```
 
-当前仅供本地试用。未签名，可能出现 Windows 安全提示。对外分发前需复核第三方许可与源码提供义务、签名，并在无开发环境的干净 Windows 上人工验收。
+安装包未签名。请从 [GitHub Release](https://github.com/suzhiboy/STM32-Native-Lab/releases/tag/v0.33.2) 下载并核对 SHA-256。旧工程如锁定旧版板包摘要，请先备份并保留原版本。安装目录中的 LICENSE 和 notices 提供许可信息。

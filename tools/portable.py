@@ -36,6 +36,16 @@ def payload():
     for name in files:
         if name and not name.startswith("godot_project/tests/"):
             yield ROOT / name
+    # Source-only checkouts generate these locally outside the Git index.
+    generated = ROOT / "godot_project/firmware"
+    for pattern in ("*.elf", "*.bin", "*.debug.json", "source/*.c"):
+        for file in sorted(generated.glob(pattern)):
+            if file.relative_to(ROOT).as_posix() not in files:
+                yield file
+    for dll in ("simbridge.dll", "libunicorn.dll"):
+        file = ROOT / "godot_project/bin" / dll
+        if file.relative_to(ROOT).as_posix() not in files:
+            yield file
     for name in ("godot_project/tests/PortableSmoke.gd", "Run-Managed.cmd", "firmware/runtime.ld",
                  "firmware/startup.c", "firmware/stm32f103.ld", "tools/compile_lab.py", "tools/simpack.py",
                  "tools/make_debug_symbols.py", "tools/requirements-debug.txt", "tools/setup-hal.ps1"):

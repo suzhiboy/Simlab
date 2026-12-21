@@ -1,4 +1,4 @@
-param([switch]$Trial, [string]$Version = "0.33.1")
+param([switch]$Trial, [string]$Version = "0.33.2")
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 if ($Version -notmatch '^\d+\.\d+\.\d+$') { throw "Invalid version" }

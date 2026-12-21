@@ -17,6 +17,30 @@ def build(root, stage):
     subprocess.run([sys.executable, "-X", "utf8", "tools/portable.py"], cwd=root, check=True)
     with zipfile.ZipFile(local / "SimLab-win-x64.zip") as archive:
         archive.extractall(stage)
+    shutil.copy2(root / "LICENSE", stage / "LICENSE")
+    shutil.copytree(root / "installer/notices", stage / "notices", dirs_exist_ok=True)
+    # Remap build-root strings in packaged debug metadata without shifting offsets.
+    prefix = root.as_posix().encode("utf8") + b"/"
+    if len(prefix) >= 10:
+        public = b"C:/SimLab".ljust(len(prefix) - 1, b"_") + b"/"
+        project = stage / "godot_project"
+        assembly = project / ".godot/mono/temp/bin/Debug/SimLab.dll"
+        symbols = str(root).encode("utf8") + b"\\"
+        managed = assembly.read_bytes().replace(symbols, public.replace(b"/", b"\\"))
+        assembly.write_bytes(managed.replace(prefix, public))
+        for image in [project / "bin/simbridge.dll", *(project / "firmware").glob("*.elf")]:
+            data = image.read_bytes()
+            if prefix not in data:
+                continue
+            clean = data.replace(prefix, public)
+            if image.suffix == ".elf":
+                index = image.with_suffix(".debug.json")
+                old = hashlib.sha256(data).hexdigest().encode()
+                meta = index.read_bytes()
+                if meta.count(old) != 1:
+                    raise ValueError("Mismatched firmware index")
+                index.write_bytes(meta.replace(old, hashlib.sha256(clean).hexdigest().encode()))
+            image.write_bytes(clean)
     dest = stage / ".build-local"
     with zipfile.ZipFile(python) as archive:
         archive.extractall(dest / "python")
