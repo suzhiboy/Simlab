@@ -4,18 +4,18 @@
 Compare C breakpoints with pin traces in one 3D workbench. Pull a jumper to reproduce a fault.</p>
 
 <p align="center">
-  <a href="https://github.com/suzhiboy/STM32-Native-Lab/releases/tag/v0.33.2"><img alt="Installer v0.33.2" src="https://img.shields.io/badge/installer-v0.33.2-287e73?style=flat-square"></a>
+  <a href="https://github.com/suzhiboy/Simlab/releases/tag/v0.33.2"><img alt="Installer v0.33.2" src="https://img.shields.io/badge/installer-v0.33.2-287e73?style=flat-square"></a>
   <img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-316899?style=flat-square">
   <img alt="STM32F103" src="https://img.shields.io/badge/MCU-STM32F103-394653?style=flat-square">
   <img alt="Godot 4.3 .NET" src="https://img.shields.io/badge/Godot-4.3%20.NET-416d91?style=flat-square">
   <a href="LICENSE"><img alt="GPL-2.0-only" src="https://img.shields.io/badge/license-GPL--2.0--only-57616c?style=flat-square"></a>
 </p>
 
-<p align="center"><a href="README.zh-CN.md">简体中文</a> · <strong><a href="https://github.com/suzhiboy/STM32-Native-Lab/releases/download/v0.33.2/SimLab-Setup-x64.exe">Download for Windows</a></strong> · <a href="#demo">30-second demo</a> · <a href="HANDBOOK.md">Handbook (中文)</a> · <a href="#build">Build from source</a></p>
+<p align="center"><a href="README.zh-CN.md">简体中文</a> · <strong><a href="https://github.com/suzhiboy/Simlab/releases/download/v0.33.2/SimLab-Setup-x64.exe">Download for Windows</a></strong> · <a href="#demo">30-second demo</a> · <a href="HANDBOOK.md">Handbook (中文)</a> · <a href="#build">Build from source</a></p>
 
 ![SimLab running STM32 input capture, removing the jumper and comparing PA0 and PA6](docs/SimLab-Capture.gif)
 
-**Windows 10/11 x64 · 139 MiB · Vulkan required.** The installer includes the runtime, C compiler and code completion. It’s unsigned. Open PowerShell in your download folder and run `Get-FileHash .\SimLab-Setup-x64.exe -Algorithm SHA256`. Compare the hash with the [release page](https://github.com/suzhiboy/STM32-Native-Lab/releases/tag/v0.33.2). If it matches, run the installer, choose an empty writable folder and launch SimLab from Start.
+**Windows 10/11 x64 · 139 MiB · Vulkan required.** The installer includes the runtime, C compiler and code completion. It’s unsigned. Open PowerShell in your download folder and run `Get-FileHash .\SimLab-Setup-x64.exe -Algorithm SHA256`. Compare the hash with the [release page](https://github.com/suzhiboy/Simlab/releases/tag/v0.33.2). If it matches, run the installer, choose an empty writable folder and launch SimLab from Start.
 
 > Godot 4.3 .NET renders the scene, C# tracks connections, and C++ and Unicorn execute ARM firmware. Use SimLab to debug digital signals and firmware logic. Virtual time uses a fixed instruction budget and peripheral coverage is partial. Verify electrical behavior and exact timing on hardware.
 
@@ -59,7 +59,7 @@ Adapt the [Slate 40 example](examples/model.py) to change the 3D model and pin m
 <details>
 <summary><strong>Build from source on Windows x64</strong></summary>
 
-Install PowerShell 7, Python 3.9+, CMake 3.22+, Ninja, a C++20 compiler and the Arm GNU Toolchain. Put `arm-none-eabi-gcc` and `arm-none-eabi-objcopy` on PATH. Prepare matching x64 builds of Unicorn 2 and libelf and a Godot 4.3-compatible godot-cpp checkout. [Dependency sources](https://github.com/suzhiboy/STM32-Native-Lab/releases/tag/v0.33.2) are available. Adjust these paths and run from the repository root.
+Install PowerShell 7, Python 3.9+, CMake 3.22+, Ninja, a C++20 compiler and the Arm GNU Toolchain. Put `arm-none-eabi-gcc` and `arm-none-eabi-objcopy` on PATH. Prepare matching x64 builds of Unicorn 2 and libelf and a Godot 4.3-compatible godot-cpp checkout. [Dependency sources](https://github.com/suzhiboy/Simlab/releases/tag/v0.33.2) are available. Adjust these paths and run from the repository root.
 
 ```powershell
 python -m pip install -r tools/requirements-debug.txt
@@ -79,6 +79,6 @@ Check for `simbridge.dll` and its dependencies in `godot_project/bin/` and ELF, 
 
 © 2026 suzhiboy. Original code, documentation, artwork, examples and the Blue Pill and Cross 40 packs use [GPL-2.0-only](LICENSE). Third-party components retain their own licenses. Both packs were rebuilt for v0.33.2. If your project pins an older checksum, keep the previous environment and [back up your project](docs/PROJECT_FORMAT.md).
 
-[Contribute](CONTRIBUTING.md) · [Report an issue](https://github.com/suzhiboy/STM32-Native-Lab/issues) · [Security](SECURITY.md)
+[Contribute](CONTRIBUTING.md) · [Report an issue](https://github.com/suzhiboy/Simlab/issues) · [Security](SECURITY.md)
 
-If SimLab helped you track down a misplaced jumper, please [give it a star on GitHub](https://github.com/suzhiboy/STM32-Native-Lab). ⭐
+If SimLab helped you track down a misplaced jumper, please [give it a star on GitHub](https://github.com/suzhiboy/Simlab). ⭐
