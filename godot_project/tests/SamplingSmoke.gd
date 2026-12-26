@@ -26,6 +26,14 @@ func run() -> void:
         while plot.total<128:
             await process_frame
         assert(plot.visible and plot.half>=2 and plot.full>=2)
+        var state: Dictionary = main.session.get_peripherals().duplicate()
+        assert(guide.sampling_hint(state).contains("SRAM"))
+        state.DMA1_TC_IRQ = 0
+        assert(guide.sampling_hint(state).contains("TC"))
+        state.ADC1_COUNT = 0
+        assert(guide.sampling_hint(state).contains("TIM3"))
+        state.ADC1_MV = -1
+        assert(guide.sampling_hint(state).contains("PA3"))
         for i in 3:
             main.desk.adjust(1,[0,50,100][i])
             while plot.samples.size()!=64 or plot.samples.count([0,2048,4095][i])!=64:

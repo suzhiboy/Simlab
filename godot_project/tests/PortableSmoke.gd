@@ -27,7 +27,7 @@ func run() -> void:
         DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(folder))
     var total := 0
     var keys: Array = main.ui.experiments.buttons.keys()
-    for required in ["PC13","Digit","Matrix","PWM","ADC","DMA","Sampling","Weather",
+    for required in ["PC13","Digit","Matrix","PWM","ADC","DMA","Sampling","Weather","Capture","MultiExti",
             "key_led","key_rate","key_debounce","key_exti","key_dual"]:
         assert(required in keys)
     for key in keys:

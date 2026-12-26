@@ -18,6 +18,43 @@ func wait_for(test: Callable, message: String) -> void:
         await process_frame
     check(test.call(),message)
 
+func check_periods() -> void:
+    scope.reset()
+    scope.trigger_pin.select(3)
+    scope.trigger_pin.item_selected.emit(3)
+    scope.edge.select(1)
+    scope.edge.item_selected.emit(1)
+    var base := 4300000000
+    for i in scope.LIMIT:
+        scope.record(6,i%2,base-scope.LIMIT+i)
+    scope.record(6,0,base)
+    scope.record(6,1,base+750)
+    scope.record(6,0,base+1000)
+    scope.measure.pressed.emit()
+    check(scope.cursor_time(0)==base and scope.cursor_time(1)==base+1000,"falling edges after ring wrap")
+    scope.cursors.reverse()
+    var csv: String = scope._wave_csv()
+    for row in ["4300000000,0,initial","4300000750,1,change","4300001000,0,change"]:
+        check(csv.contains("CH4,PA6,4300000000,4300001000,"+row),"wave CSV "+row)
+    scope.cursors = [0.0,1.0]
+    check(scope._wave_csv().contains(",,overwritten"),"wave CSV overwritten history")
+    check(scope.note.text.contains("PA6") and scope.note.text.contains("250 µs") and scope.note.text.contains("25.0%"),"falling high time")
+    scope.timebase.select(0)
+    scope.timebase.item_selected.emit(0)
+    check(not scope.note.text.contains("25.0%"),"zoom clears old measurement")
+    scope.measure.pressed.emit()
+    check(scope.held and scope.note.text.contains("未测到"),"narrow window excludes earlier cycles")
+    for gap in [-1,-2]:
+        scope.reset()
+        var previous: Array = scope.cursors.duplicate()
+        for level in [1,0,1,gap,1,0]:
+            scope.record(6,level,scope.live_us+20)
+        scope.arm.pressed.emit()
+        scope.measure.pressed.emit()
+        check(scope.armed and not scope.held and scope.cursors==previous and scope.note.text.contains("未测到"),"no cycle across Z or X")
+        scope.cursors = [0.0,1.0]
+        check(scope._wave_csv().contains(",80,%s,change"%("Z" if gap==-1 else "X")),"wave CSV gap")
+
 func run() -> void:
     main = load("res://Main.tscn").instantiate()
     root.add_child(main)
@@ -63,6 +100,9 @@ func run() -> void:
     scope._pan(-1)
     check(scope.end_us==previous-2500,"pan")
     scope._pan(1)
+    scope.measure.pressed.emit()
+    check(scope.held and scope.cursor_time(1)-scope.cursor_time(0)==1000,"measure PWM period")
+    check(scope.note.text.contains("PA0") and scope.note.text.contains("µs") and scope.note.text.contains("%"),"pulse readout")
     scope.hide()
     main._stop()
     main.desk.lesson_setup(2)
@@ -99,6 +139,8 @@ func run() -> void:
         await RenderingServer.frame_post_draw
         root.get_texture().get_image().save_png(ProjectSettings.globalize_path("res://../.build-local/analyzer.png"))
     main._stop()
+    check_periods()
     if not failed:
+        print("PERIOD_PASS rising falling ring gap zoom")
         print("ANALYZER_PASS PWM=250,500,750 trigger cursors bounce=5 LED=1")
     quit(int(failed))

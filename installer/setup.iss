@@ -2,18 +2,19 @@
 #error Payload directory required
 #endif
 #ifndef Version
-#define Version "0.33.2"
+#define Version "0.34.0"
 #endif
 [Setup]
 #ifdef Trial
 AppId=SimLab.STM32F103.Trial33C
+DefaultDirName={localappdata}\Programs\SimLab-Trial33C
 #else
 AppId=SimLab.STM32F103.Desktop
+DefaultDirName={localappdata}\Programs\SimLab
 #endif
 AppName=SimLab
 AppVersion={#Version}
 AppVerName=SimLab {#Version} · 完整版
-DefaultDirName={localappdata}\Programs\SimLab
 DisableDirPage=no
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
@@ -59,6 +60,9 @@ Filename: "{app}\SimLab.exe"; Description: "启动 SimLab"; Flags: nowait postin
 Name: "desktop"; Description: "创建桌面快捷方式"
 Name: "associate"; Description: "使用 SimLab 打开 {#Ext} 工程文件"
 [Icons]
+#ifndef Trial
+Name: "{userprograms}\SimLab 检查更新"; Filename: "{app}\SimLab.exe"; Parameters: "--update"; WorkingDir: "{app}"
+#endif
 Name: "{userprograms}\{#LinkName}"; Filename: "{app}\SimLab.exe"; WorkingDir: "{app}"
 Name: "{userdesktop}\{#LinkName}"; Filename: "{app}\SimLab.exe"; WorkingDir: "{app}"; Tasks: desktop
 [Registry]

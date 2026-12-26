@@ -313,6 +313,7 @@ func _stop() -> void:
     _finish_stop()
 
 func _finish_stop() -> void:
+    ui.experiments.stopped()
     ui.lab.parts.scans.clear()
     ui.lab.circuit.lock_graph(false)
     desk.release_all()

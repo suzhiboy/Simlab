@@ -34,6 +34,21 @@ func run() -> void:
     await capture(main,"English"+str(root.size.x))
     assert(ui.stop_button.get_global_rect().end.x<=root.size.x)
     main._stop()
+    ui.experiments.choose("Capture")
+    main._start()
+    while main.desk.parts.meter.now<10000 or not main.serial_text.contains("1000 us"):
+        await process_frame
+    main._sample()
+    var hint = ui.experiments.hint
+    assert(hint.tr(hint.text).contains("match"))
+    var scope = ui.analyzer
+    scope.open()
+    scope.measure.pressed.emit()
+    await process_frame
+    assert(scope.note.text.contains("Duty") and scope.size.x<=root.size.x)
+    scope.hide()
+    main._stop()
+    files.blank()
     guide.toggle_language()
     assert(ui.tr("运行")=="运行")
     main._start()

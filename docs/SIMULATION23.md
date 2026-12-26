@@ -4,6 +4,18 @@
 
 实验库 → 定时与采样 → 输入捕获。PA0 输出 TIM2_CH1 的 1 kHz PWM，跳线连接 PA6。TIM3_CH1 按 1 MHz 计数，固件用相邻上升沿的 16 位差值计算周期。按 F5 后从串口读取 1000 us，F12 查看 PA0、PA6 同步边沿，F8 查看 SRAM 0x20000000 的周期。停止后拆线重跑应无读数。
 
+**在源码版定位故障**　右上角显示两个引脚上最近的有效周期、TIM3 累计中断次数和串口最后一条完整周期报告。破折号表示此项暂无读数。停止后保留上次测量，重新运行会清空。从实验库打开时 F12 默认显示 5 ms 窗口，CH1 是 PA0，CH2 是 PA6。选择通道后点击「测周期」即可[对齐游标](Period1000.png)。
+
+| 观察结果 | 接下来查哪里 |
+| --- | --- |
+| PA0、PA6、UART 都为 1000 µs，TIM3 计数增长 | 对照 F12 的两个上升沿，默认高电平持续 250 µs |
+| PA0 为 1000 µs，PA6、UART 无读数，TIM3 为 0 | 停机检查 [PA0 到 PA6 的跳线](CaptureOpen1000.png) |
+| 两端都有周期，TIM3 为 0 | 按 F3 查看 TIM3 CH1 和中断使能 |
+| TIM3 已触发，串口访问受阻 | 按 F4 查看首次受阻的寄存器访问 |
+| PA0 为 1000 µs，PA6 与 UART 都为 2000 µs | 检查是否用 F3 信号发生器单独驱动了 PA6 |
+
+面板使用实时网络读数，F12 冻结采集不会冻结面板。串口按[示例固件](../firmware/capture.c)的格式读取以换行结束的 `数字 us`。固件每隔 64 个捕获事件报告一次，调频时两处读数可能短暂不同。以默认 1 MHz 计数时，若信号源周期是 70000 µs，16 位差值只有 4464 µs。
+
 仅默认映射、直接 TI1、无滤波和输入分频，支持单边沿极性、CC1IF、CC1OF 和中断。悬空及电平冲突中断边沿历史。调试快照不清标志，固件读取 CCR1 清 CC1IF。参考 [STM32F103x8 数据手册](https://www.st.com/resource/en/datasheet/stm32f103c8.pdf) 与 [RM0008](https://www.st.com/resource/en/reference_manual/rm0008-stm32f103xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)。
 
 [1000 × 640](Capture1000.png) · [1600 × 1000](Capture1600.png)

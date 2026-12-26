@@ -1,4 +1,4 @@
-SimLab 0.33.2 | Copyright (c) 2026 suzhiboy
+SimLab 0.34.0 | Copyright (c) 2026 suzhiboy
 SPDX-License-Identifier: GPL-2.0-only
 
 SimLab is free software under version 2 of the GNU General Public License.
@@ -6,8 +6,8 @@ There is no warranty, including merchantability or fitness for a particular
 purpose. See LICENSE for terms. Third-party software retains its own terms.
 
 Source, build scripts and dependency sources / 源码、构建脚本及依赖源码
-https://github.com/suzhiboy/STM32-Native-Lab/releases/tag/v0.33.2
-Download the source archive and SimLab-0.33.2-dependencies.zip together.
+https://github.com/suzhiboy/Simlab/releases/tag/v0.34.0
+Download the source archive and SimLab-0.34.0-dependencies.zip together.
 
 Unicorn Engine 2.1.4 (GPLv2) - notices/COPYING
 Michael Riepe's libelf 0.8.13 (LGPL 2 or later) - notices/COPYING.LIB

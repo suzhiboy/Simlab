@@ -15,6 +15,12 @@ Windows x64 · Vulkan · Run-Managed.cmd
 
 ![English workbench](English1000.png)
 
+## 输入捕获 / Input capture
+
+打开「实验库」，搜索 `PA6`，选择「输入捕获」并按 F5。PA0、PA6 和串口都应显示 1000 µs。按 F12，选择 CH2 的上升沿并点击「测周期」。游标间隔为 1000 µs，高电平持续 250 µs。按 Esc、Shift+F5，拔掉跳线再按 F5。PA0 仍有脉冲，PA6 读数消失。
+
+Open **Labs**, search for `PA6`, and choose **Input capture**. Press F5. PA0, PA6 and UART should all show 1000 µs. Press F12, select **CH2** and **Rising**, then click **Measure**. The cursors span 1000 µs, including 250 µs high. Press Esc, stop with Shift+F5, delete the jumper and press F5 again. PA0 still pulses while PA6 has no reading.
+
 ## 开发板示例 / Board example
 
 在源码仓库根目录用 Python 3.9+ 检查随附的 Cross 40 包。第二条命令仅用于安装可信示例。

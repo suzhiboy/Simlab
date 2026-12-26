@@ -37,13 +37,16 @@ func run() -> void:
     await process_frame
     guide.open()
     await capture("experiments",guide)
-    var expected := ["PC13","Digit","Matrix","PWM","ADC","DMA","Sampling","Weather",
+    var expected := ["PC13","Digit","Matrix","PWM","ADC","DMA","Sampling","Weather","Capture","MultiExti",
         "key_led","key_rate","key_debounce","key_exti","key_dual"]
     for id in expected:
         check(guide.buttons.has(id),"missing "+id)
         check(not guide.Catalog.group_for(id).is_empty(),"category "+id)
     for key in expected:
         check(guide.sources.has(key),"missing source "+key)
+    guide.search.text = "pa6"
+    guide.apply_filter()
+    check(guide.cards.Capture.visible and not guide.cards.Weather.visible,"PA6 capture filter")
     guide.search.text = "pa1"
     guide.apply_filter()
     check(guide.cards.key_dual.visible and not guide.cards.Weather.visible,"PA1 filter")

@@ -196,7 +196,9 @@ try {
         Invoke-LabCheck 'PAUSE_PASS' @('--resolution','1000x640','--script','res://tests/PauseSmoke.gd','--','--cross')
         Invoke-LabCheck 'PORTABLE_PASS' @('--resolution','1000x640','--script','res://tests/PortableSmoke.gd','--','--cross')
         Invoke-LabCheck 'EXTENSIONS_PASS' @('--resolution','1000x640','--script','res://tests/ExtensionsSmoke.gd')
-        Invoke-LabCheck 'CAPTURE_PASS' @('--resolution','1000x640','--script','res://tests/CaptureSmoke.gd')
+        foreach ($size in '1000x640','1600x1000') {
+            Invoke-LabCheck 'CAPTURE_PASS' @('--resolution',$size,'--script','res://tests/CaptureSmoke.gd')
+        }
         Invoke-LabCheck 'MULTIEXTI_PASS' @('--resolution','1000x640','--script','res://tests/MultiExtiSmoke.gd')
         Invoke-LabCheck 'LANGUAGE_PASS' @('--resolution','1000x640','--script','res://tests/LanguageSmoke.gd')
         Invoke-LabCheck 'GENERATOR_PASS' @('--resolution','1000x640','--script','res://tests/GeneratorSmoke.gd')
@@ -239,9 +241,9 @@ try {
             Invoke-LabCheck 'WORKBENCH_SMOKE_PASS' (@('--resolution',$size,'--script',$scriptPath) + $fixtureArgs)
         }
     }
-    $required = @('DEBUG_CAPABILITIES_PASS','CENTER_PASS','DUAL_UI_PASS','TRACE_PASS','TIM3_BREAK_PASS','EXPERIMENT_PASS','PROBE_PASS')
+    $required = @('DEBUG_CAPABILITIES_PASS','CENTER_PASS','DUAL_UI_PASS','TRACE_PASS','TIM3_BREAK_PASS','EXPERIMENT_PASS','PROBE_PASS','PERIOD_PASS')
     if ($hal) { $required += 'REBUILD_PASS' }
-    if ($Vulkan) { $required += @('CATALOG_PASS','FEEDBACK_PASS','LESSON_SWITCH_PASS','BUTTON_PINS_PASS') }
+    if ($Vulkan) { $required += @('CATALOG_PASS','FEEDBACK_PASS','LESSON_SWITCH_PASS','BUTTON_PINS_PASS','CAPTURE_GUIDE_PASS') }
     if ($markers.Contains('CLANGD_PASS')) { $required += @('LIVE_ISSUES_PASS','LSP_NAVIGATION_PASS') }
     foreach ($marker in $required) {
         if (!$markers.Contains($marker)) { throw "Missing regression marker: $marker" }

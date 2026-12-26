@@ -20,6 +20,7 @@
   "lesson": -1,
   "index": "res://firmware/capture.debug.json",
   "layout": {
+    "experiment": "Capture",
     "wiring": true,
     "tags": true,
     "library": true,

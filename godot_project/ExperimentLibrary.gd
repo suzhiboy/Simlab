@@ -12,6 +12,7 @@ var count_label: Label
 var ui
 var host
 var sampling := preload("res://SamplingPlot.gd").new()
+var capture := preload("res://CaptureGuide.gd").new()
 var panel: PanelContainer
 var heading: Button
 var hint: Label
@@ -104,10 +105,13 @@ func build(workbench) -> void:
     panel.offset_top = 12
     var box = ui._col(panel,4)
     heading = ui._button(box,"","book","收起或展开实验步骤",func(): hint.visible = not hint.visible,"flat")
+    box.add_child(capture)
     hint = ui._label(box,"",13,ui.MINT)
+    capture.setup(ui,hint)
+    capture.hide()
     box.add_child(sampling)
     sampling.hide()
-    hint.visibility_changed.connect(func(): sampling.visible = experiment=="Sampling" and hint.visible)
+    hint.visibility_changed.connect(_update_instruments)
     panel.hide()
 
 func apply_filter() -> void:
@@ -144,22 +148,50 @@ func choose(key: String) -> void:
 
 func attach(key: String) -> void:
     if key=="Capture":
-        ui.analyzer.selectors[0].select(0)
-        ui.analyzer.selectors[1].select(6)
+        ui.analyzer.preset_waveform([0,6,1,45],5000)
     experiment = key
     panel.visible = CARDS.has(key)
     hint.show()
     reset()
 
-func reset() -> void:
+func _update_instruments() -> void:
     sampling.visible = experiment=="Sampling" and hint.visible
+    capture.visible = experiment=="Capture" and hint.visible
+
+func reset() -> void:
+    _update_instruments()
     sampling.update_samples({})
     step = 0
     first_reading = ""
     pixels.clear()
     if panel and panel.visible:
+        hint.add_theme_color_override("font_color",ui.MINT)
+        if experiment=="Capture":
+            heading.text = "输入捕获   ·   F12 对比波形"
+            capture.reset()
+            return
         heading.text = CARDS[experiment][0]+"   ·   "+CARDS[experiment][2]
         hint.text = "F5 运行   /   "+CARDS[experiment][1]
+
+func stopped() -> void:
+    if experiment=="Capture":
+        heading.text = "输入捕获   ·   上次测量"
+        hint.text = "已停止，按 F5 重新测量"
+        hint.add_theme_color_override("font_color",ui.DIM)
+
+func sampling_hint(state: Dictionary) -> String:
+    if state.get("ADC1_MV",-1)<0:
+        return "请检查电位器与 PA3 的连接"
+    var count: int = state.get("ADC1_COUNT",0)
+    if count==0:
+        return "等待采样，若持续为零请检查 TIM3 触发和 ADC1"
+    if state.get("DMA1_RING",[]).is_empty():
+        return "ADC 已采样，检查 DMA1 通道 1 和缓冲区"
+    if count>32 and not state.get("DMA1_HT_IRQ",0):
+        return "未收到半满中断，检查 DMA HTIE 和 NVIC"
+    if count>64 and not state.get("DMA1_TC_IRQ",0):
+        return "未收到完成中断，检查 DMA TCIE 和 NVIC"
+    return "F8 查看 SRAM   ·   0x20000000   ·   128 B"
 
 func update_steps() -> void:
     if not panel.visible or not host.active or step==3:
@@ -167,10 +199,10 @@ func update_steps() -> void:
     if experiment=="MultiExti":
         hint.text = "A 亮 %d   ·   B 灭 %d   ·   C 翻转 %d"%[ui.registers.get("EXTI2_IRQ",0),ui.registers.get("EXTI3_IRQ",0),ui.registers.get("EXTI4_IRQ",0)]
     elif experiment=="Capture":
-        hint.text = "串口周期   "+host.serial_text.strip_edges().get_slice("\n",0)+"   ·   F12 对照 PA0 与 PA6" if host.serial_text else "检查 PA0 → PA6 跳线，等待连续两个上升沿"
+        capture.refresh()
     elif experiment=="Sampling":
         sampling.update_samples(ui.registers)
-        hint.text = "F8 查看 SRAM   ·   0x20000000   ·   128 B" if ui.registers.get("ADC1_MV",-1)>=0 else "请检查电位器与 PA3 的连接"
+        hint.text = sampling_hint(ui.registers)
     elif experiment=="Digit":
         var digit: Dictionary = host.desk.parts.items.get(1,{})
         if digit.get("kind")!="digit":

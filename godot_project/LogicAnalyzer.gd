@@ -14,6 +14,9 @@ var edge := OptionButton.new()
 var timebase := OptionButton.new()
 var freeze: Button
 var arm: Button
+var measure: Button
+var note: Label
+const PLOT_HELP := "拖动双游标测量时间差    ·    滚轮缩放    ·    Z 高阻    X 冲突    灰色区域表示历史已覆盖"
 var status: Label
 var readout: Label
 var latest := 0
@@ -59,6 +62,30 @@ class Trace:
         levels[count%LIMIT] = level
         count += 1
 
+    # A real edge needs both samples. The first retained level is only a baseline.
+    func last_cycle(start: int, finish: int, from_level: int) -> Dictionary:
+        var last := -1
+        var middle := -1
+        for n in range(count-1,maxi(0,count-LIMIT),-1):
+            var at := times[n%LIMIT]
+            if at>finish:
+                continue
+            var before := levels[(n-1)%LIMIT]
+            var after := levels[n%LIMIT]
+            if at<start or before<0 or after<0:
+                break
+            if before==after:
+                continue
+            if before!=from_level:
+                middle = at
+            elif last<0:
+                last = at
+            elif at<middle and middle<last:
+                return {"a":at,"b":last,"high":middle-at if from_level==0 else last-middle}
+            else:
+                break
+        return {}
+
 func build(workbench) -> void:
     reset()
     ui = workbench
@@ -97,7 +124,7 @@ func build(workbench) -> void:
     ui.add_child(destination)
     destination.access = FileDialog.ACCESS_FILESYSTEM
     destination.file_mode = FileDialog.FILE_MODE_SAVE_FILE
-    destination.filters = PackedStringArray(["*.csv ; 协议记录"])
+    destination.filters = PackedStringArray(["*.csv ; CSV"])
     destination.use_native_dialog = true
     destination.title = "保存协议记录"
     destination.file_selected.connect(_save_csv)
@@ -114,15 +141,13 @@ func build(workbench) -> void:
         selectors.append(picker)
         trigger_pin.add_item("CH%d"%selectors.size())
     ui._space(channels)
+    ui._button(channels,"波形 CSV","open","导出 A–B 区间的四路数字波形",_export_wave)
     ui._label(channels,"时间窗",13,ui.DIM)
     channels.add_child(timebase)
     for us in SPANS:
         timebase.add_item("%d µs"%us if us<1000 else "%d ms"%(us/1000))
     timebase.select(SPANS.find(span))
-    timebase.item_selected.connect(func(i):
-        span = SPANS[i]
-        dirty = true
-    )
+    timebase.item_selected.connect(_zoom)
     ui._label(col,"",12,ui.MINT,null,link_note)
     link_note.clip_text = true
     link_note.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -142,11 +167,12 @@ func build(workbench) -> void:
     edge.item_selected.connect(_changed)
     trigger_pin.item_selected.connect(_changed)
     arm = ui._button(row,"等待触发","wave","捕获选定边沿，保留触发前 25% 的时间窗",_arm)
+    measure = ui._button(row,"测周期","wave","按所选通道和边沿定位最近完整周期，只冻结采集",_measure)
     ui._space(row)
     ui._button(row,"向前","clock","查看较早半屏",_pan.bind(-1))
     ui._button(row,"向后","clock","查看较晚半屏",_pan.bind(1))
     freeze = ui._button(row,"冻结","stop","仅冻结采集，不暂停 MCU",_freeze)
-    ui._label(col,"拖动双游标测量时间差    ·    滚轮缩放    ·    Z 高阻    X 冲突    灰色区域表示历史已覆盖",12,ui.DIM)
+    note = ui._label(col,PLOT_HELP,12,ui.DIM)
 
 var linked := {}
 var link_note := Label.new()
@@ -214,12 +240,25 @@ func _available(channel: int) -> bool:
 func pin_name(pin: int) -> String:
     return "P"+String.chr(65+(pin>>4))+str(pin%16)
 
+func preset_waveform(pins: Array, window_us: int) -> void:
+    if pane.visible:
+        _switch()
+    for channel in pins.size():
+        selectors[channel].select(pins[channel])
+    trigger_pin.select(0)
+    edge.select(0)
+    timebase.select(SPANS.find(window_us))
+    _zoom(timebase.selected)
+    _changed(0)
+
 func open() -> void:
     refresh_links()
     dirty = true
     popup_centered()
 
 func reset() -> void:
+    if note:
+        _clear_note()
     selection = -1
     bus = {}
     shown = -1
@@ -237,11 +276,13 @@ func reset() -> void:
     dirty = true
 
 func _changed(_index: int) -> void:
+    _clear_note()
     armed = false
     fired = -1
     dirty = true
 
 func _restart() -> void:
+    _clear_note()
     capture_start = live_us
     latest = live_us
     end_us = latest
@@ -256,6 +297,7 @@ func _restart() -> void:
 func _arm() -> void:
     if not _available(trigger_pin.selected):
         return
+    _clear_note()
     if held:
         _restart()
     armed = not armed
@@ -271,9 +313,39 @@ func _freeze() -> void:
     dirty = true
 
 func _pan(direction: int) -> void:
+    _clear_note()
     held = true
     armed = false
     end_us = clampi(end_us+direction*(span>>1),0,latest)
+    dirty = true
+
+func _clear_note() -> void:
+    note.text = PLOT_HELP
+    note.add_theme_color_override("font_color",ui.DIM)
+
+func _zoom(index: int) -> void:
+    _clear_note()
+    span = SPANS[index]
+    dirty = true
+
+func _measure() -> void:
+    var channel := trigger_pin.selected
+    if not _available(channel):
+        return
+    var pin: int = selectors[channel].selected
+    var start := end_us-span
+    var cycle: Dictionary = traces[pin].last_cycle(start,end_us,edge.selected)
+    var prefix := "CH%d   %s     "%[channel+1,pin_name(pin)]
+    if cycle.is_empty():
+        note.text = prefix+tr("未测到完整周期，请放大时间窗或检查信号和接线。")
+        note.add_theme_color_override("font_color",ui.WARN)
+        return
+    held = true
+    armed = false
+    cursors = [float(cycle.a-start)/span,float(cycle.b-start)/span]
+    var period: int = cycle.b-cycle.a
+    note.text = prefix+tr("周期 %d µs     高电平 %d µs     占空比 %.1f%%")%[period,cycle.high,100.0*cycle.high/period]
+    note.add_theme_color_override("font_color",ui.MINT)
     dirty = true
 
 func record(pin: int, level: int, at: int) -> void:
@@ -444,6 +516,45 @@ func _csv() -> String:
             LABELS[row[1]],row[4],row[2].size(),row[2].hex_encode()])
     return "\r\n".join(lines)+"\r\n"
 
+func _wave_csv() -> String:
+    var start := mini(cursor_time(0),cursor_time(1))
+    var finish := maxi(cursor_time(0),cursor_time(1))
+    var rows := PackedStringArray(["channel,pin,start_us,end_us,time_us,level,event"])
+    for channel in selectors.size():
+        var pin: int = selectors[channel].selected
+        if not _available(channel):
+            rows.append("CH%d,,%d,%d,%d,,unlinked"%[channel+1,start,finish,start])
+            continue
+        var prefix := "CH%d,%s,%d,%d,"%[channel+1,pin_name(pin),start,finish]
+        var trace: Trace = traces[pin]
+        var index := maxi(0,trace.count-LIMIT)
+        var known := trace.times[index%LIMIT] if index>0 else capture_start
+        if start<known:
+            rows.append(prefix+"%d,,%s"%[start,"overwritten" if index>0 else "before_capture"])
+        if finish<known:
+            continue
+        var at := maxi(start,known)
+        var level := -1
+        while index<trace.count and trace.times[index%LIMIT]<=at:
+            level = trace.levels[index%LIMIT]
+            index += 1
+        var names := {-2:"X",-1:"Z",0:"0",1:"1"}
+        rows.append(prefix+"%d,%s,initial"%[at,names[level]])
+        while index<trace.count and trace.times[index%LIMIT]<=finish:
+            var next := trace.levels[index%LIMIT]
+            if next!=level:
+                rows.append(prefix+"%d,%s,change"%[trace.times[index%LIMIT],names[next]])
+                level = next
+            index += 1
+    return "\n".join(rows)+"\n"
+
+func _export_wave() -> void:
+    pending_csv = _wave_csv()
+    hide()
+    destination.title = "保存数字波形"
+    destination.current_file = "waveform.csv"
+    destination.popup_centered_ratio()
+
 func _export() -> void:
     shown = -1
     _transactions()
@@ -452,6 +563,7 @@ func _export() -> void:
         return
     pending_csv = _csv()
     hide()
+    destination.title = "保存协议记录"
     destination.current_file = "protocol.csv"
     destination.popup_centered_ratio()
 
@@ -459,7 +571,7 @@ func _save_csv(path: String) -> void:
     if not path.to_lower().ends_with(".csv"):
         path += ".csv"
     var ok: bool = ui.host.mcu.write_atomic(path,pending_csv.to_utf8_buffer())
-    ui.show_notice("已保存 "+path if ok else "无法保存协议记录，请检查目录权限。",ok)
+    ui.show_notice("已保存 "+path if ok else "无法保存 CSV，请检查目录权限。",ok)
 
 func _process(_dt: float) -> void:
     if visible and pane.visible:
@@ -470,6 +582,7 @@ func _process(_dt: float) -> void:
     dirty = false
     status.text = ("已触发  %d µs"%fired if fired>=0 else ("等待边沿" if armed else ("冻结" if held else "跟随")))
     arm.disabled = not _available(trigger_pin.selected)
+    measure.disabled = arm.disabled
     arm.text = "取消触发" if armed else "等待触发"
     freeze.text = "重新采集" if held else "冻结"
     var a := cursor_time(0)
@@ -489,9 +602,9 @@ func _input_plot(event: InputEvent) -> void:
             drag = (0 if absf(u-cursors[0])<absf(u-cursors[1]) else 1) if event.pressed else -1
         elif event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
             timebase.select(clampi(timebase.selected+(-1 if event.button_index==MOUSE_BUTTON_WHEEL_UP else 1),0,SPANS.size()-1))
-            span = SPANS[timebase.selected]
-            dirty = true
+            _zoom(timebase.selected)
     if drag>=0 and (event is InputEventMouseMotion or event is InputEventMouseButton):
+        _clear_note()
         cursors[drag] = clampf((event.position.x-LEFT)/W,0,1)
         dirty = true
 

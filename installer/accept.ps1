@@ -20,14 +20,16 @@ function Invoke-SilentPackage([string]$File, [string]$Options) {
 }
 $sample = "$dir\保留.simlab"
 $hash = (Get-FileHash godot_project/examples/PC13.simlab).Hash
+$previousSetting = $env:SIMLAB_UPDATE_DISABLED
+$firstInstall = $true
 try {
-    foreach ($version in '0.33.1','0.33.2') {
+    $env:SIMLAB_UPDATE_DISABLED = '1'
+    foreach ($version in '0.33.2','0.34.0') {
         & "$PSScriptRoot\build.ps1" -Trial -Version $version
-        if ($version -eq '0.33.1') {
-            Invoke-SilentPackage $setup "/DIR=""$dir"" /TASKS=desktop,associate"
+        Invoke-SilentPackage $setup "/DIR=""$dir"" /TASKS=desktop,associate"
+        if ($firstInstall) {
             Copy-Item godot_project/examples/PC13.simlab $sample
-        } else {
-            Invoke-SilentPackage $setup ''
+            $firstInstall = $false
         }
         $record = Get-ItemProperty $key
         if ($record.DisplayVersion -ne $version -or $record.InstallLocation -ne "$dir\" -or
@@ -47,6 +49,7 @@ try {
         if ($LASTEXITCODE) { throw $check }
     }
 } finally {
+    $env:SIMLAB_UPDATE_DISABLED = $previousSetting
     if ((Test-Path $key) -and (Get-ItemProperty $key).InstallLocation -eq "$dir\") {
         Invoke-SilentPackage "$dir\unins000.exe" ''
     }

@@ -1,4 +1,20 @@
-# STM32 Native Lab 验证记录`r`n`r`n## 6C-1–6C-3 初学者入口`r`n`r`nOnboardingSmoke 验证新建向导、空白工程和顶部元器件库入口。LoadProgramSmoke 验证「加载已编译程序」按钮、选择器标题和 ELF/BIN 文件类型说明。阶段完成后执行 tests/verify.ps1 -Vulkan，输出 CSHARP_PASS。
+# STM32 Native Lab 验证记录
+
+## 输入捕获排障和 F12 测周期
+
+本机 Windows x64、Godot 4.3 .NET、Vulkan 1.4.341。改动涉及桌面脚本、启动器、验收和文档，未修改固件、工程格式或原生内核。
+
+- [AnalyzerSmoke](../godot_project/tests/AnalyzerSmoke.gd) 验证真实 PWM 与手动游标、触发、平移。另用 4300000000 µs 附近的已知边沿验证环形缓冲区回绕后的下降沿测量。周期 1000 µs，高电平 250 µs，占空比 25%。时间窗过窄、Z 和 X 不得拼接成完整周期。
+- [CaptureSmoke](../godot_project/tests/CaptureSmoke.gd) 验证 PA0、PA6 和串口的读数、分包、暂停、停止后重跑、拔线。通过实验源码副本分别关闭捕获中断和串口发送，确认两种故障均有 PA6 脉冲，前者 TIM3 计数为 0，后者提示 F4。参见[正常](Capture1000.png)、[拔线](CaptureOpen1000.png)、[游标](Period1000.png)和[大窗口](Capture1600.png)。
+- [GeneratorSmoke](../godot_project/tests/GeneratorSmoke.gd) 验证重开工程后 PA6 可由 2000 µs、35% 的独立信号驱动。周期改为 70000 µs 后串口为 4464 µs，100% 占空比时没有完整周期。
+- 原生回归在当前 PowerShell 进程将 `.build-local/py` 加入 `PYTHONPATH` 后，CTest 通过 26/26。未配置该路径时两项符号测试找不到已有的 pyelftools。部署的 simbridge.dll、core_smoke.exe、debug_smoke.exe 与本机构建摘要一致。
+- `./tests/verify.ps1 -Vulkan` 输出 `CSHARP_PASS` 和 `Vulkan=True`。两个窗口尺寸均通过 `CAPTURE_GUIDE_PASS`。无图形模式和桌面模式均通过 `PERIOD_PASS`。未启用可选的 Renode、ngspice、GDB 和 Wasmtime 试验。
+- `./installer/update-smoke.ps1` 通过 `UPDATE_SMOKE_PASS`，验证版本比较、草稿与预发布过滤、错误响应和损坏文件拦截。更新下载器只接受 HTTPS 官方 Release，并在启动安装程序前校验 `SHA256SUMS.txt`。启动器更新检查失败时继续打开工作台。
+- 本机便携预览包使用 `tools/portable.py` 的基础运行文件，另附项目许可和测量截图。执行 `./tests/portable.ps1 -Archive .build-local/SimLab-Capture-Preview-win-x64.zip` 通过 `PORTABLE_ARCHIVE_PASS`，隔离 PATH 后使用随包 .NET 8.0.34 保存、跨进程重开 15 个实验。额外在解压目录运行语言和分析仪用例通过。把 APPDATA 指到仓库下较深的临时目录时复现 Godot 着色器缓存写入错误，改用便携测试的短临时路径后通过。该预览包未进行独立机器验收。
+
+## 6C-1–6C-3 初学者入口
+
+OnboardingSmoke 验证新建向导、空白工程和顶部元器件库入口。LoadProgramSmoke 验证「加载已编译程序」按钮、选择器标题和 ELF/BIN 文件类型说明。阶段完成后执行 tests/verify.ps1 -Vulkan，输出 CSHARP_PASS。
 
 ## 阶段 23 · 仿真扩展
 

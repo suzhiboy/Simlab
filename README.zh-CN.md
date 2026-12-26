@@ -4,18 +4,20 @@
 在同一个工作台里对照 C 断点和两端波形，拔掉一根跳线就能复现故障。</p>
 
 <p align="center">
-  <a href="https://github.com/suzhiboy/Simlab/releases/tag/v0.33.2"><img alt="Installer v0.33.2" src="https://img.shields.io/badge/installer-v0.33.2-287e73?style=flat-square"></a>
+  <a href="https://github.com/suzhiboy/Simlab/releases/tag/v0.34.0"><img alt="Installer v0.34.0" src="https://img.shields.io/badge/installer-v0.34.0-287e73?style=flat-square"></a>
   <img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-316899?style=flat-square">
   <img alt="STM32F103" src="https://img.shields.io/badge/MCU-STM32F103-394653?style=flat-square">
   <img alt="Godot 4.3 .NET" src="https://img.shields.io/badge/Godot-4.3%20.NET-416d91?style=flat-square">
   <a href="LICENSE"><img alt="GPL-2.0-only" src="https://img.shields.io/badge/license-GPL--2.0--only-57616c?style=flat-square"></a>
 </p>
 
-<p align="center"><a href="README.md">English</a> · <strong><a href="https://github.com/suzhiboy/Simlab/releases/download/v0.33.2/SimLab-Setup-x64.exe">下载 Windows 完整版</a></strong> · <a href="#demo">30 秒体验</a> · <a href="HANDBOOK.md">手册</a> · <a href="#build">源码构建</a></p>
+<p align="center"><a href="README.md">English</a> · <strong><a href="https://github.com/suzhiboy/Simlab/releases/download/v0.34.0/SimLab-Setup-x64.exe">下载 Windows 完整版</a></strong> · <a href="#demo">30 秒体验</a> · <a href="HANDBOOK.md">手册</a> · <a href="#build">源码构建</a></p>
 
 ![输入捕获实录：拆掉跳线后 PA0 仍有脉冲，PA6 不再接收上升沿](docs/SimLab-Capture.gif)
 
-**Windows 10/11 x64 · 约 139 MiB · 需 Vulkan 驱动。** 完整版自带运行时、C 编译器和代码补全。安装包未签名，请在下载目录打开 PowerShell，运行 `Get-FileHash .\SimLab-Setup-x64.exe -Algorithm SHA256`，与[发布页](https://github.com/suzhiboy/Simlab/releases/tag/v0.33.2)核对。一致后双击安装，选择可写的空目录，从开始菜单打开 SimLab。
+**Windows 10/11 x64 · 约 139 MiB · 需 Vulkan 驱动。** 完整版自带运行时、C 编译器和代码补全。安装包未签名，请在下载目录打开 PowerShell，运行 `Get-FileHash .\SimLab-Setup-x64.exe -Algorithm SHA256`，与[发布页](https://github.com/suzhiboy/Simlab/releases/tag/v0.34.0)核对。一致后双击安装，选择可写的空目录，从开始菜单打开 SimLab。
+
+v0.33.2 及更早版本需手动安装一次。自 v0.34.0 起，Windows 安装版启动时每天检查一次正式版，也可从开始菜单选择「SimLab 检查更新」。发现新版本时，SimLab 会询问是否下载并运行安装程序。下载完成后会先核对发布页的 `SHA256SUMS.txt`，网络不可用或检查失败都不会阻止模拟器启动。源码目录中的 `Run-Managed.cmd` 不进行网络检查。
 
 > Godot 4.3 .NET 渲染场景，C# 管理接线，C++ 与 Unicorn 执行 ARM 固件。适合排查数字信号和程序逻辑。模拟器按固定指令预算推进虚拟时间，仅实现部分外设模式。电气特性和精确时序请用实物板验证。
 
@@ -59,7 +61,7 @@
 <details>
 <summary><strong>从源码构建（Windows x64）</strong></summary>
 
-准备 PowerShell 7、Python 3.9+、CMake 3.22+、Ninja、C++20 编译器和 Arm GNU Toolchain。确保 PATH 中有 `arm-none-eabi-gcc` 和 `arm-none-eabi-objcopy`。准备匹配的 x64 Unicorn 2、libelf 和兼容 Godot 4.3 的 godot-cpp。[发布页](https://github.com/suzhiboy/Simlab/releases/tag/v0.33.2)提供依赖源码。将示例路径换成实际位置，在仓库根目录运行：
+准备 PowerShell 7、Python 3.9+、CMake 3.22+、Ninja、C++20 编译器和 Arm GNU Toolchain。确保 PATH 中有 `arm-none-eabi-gcc` 和 `arm-none-eabi-objcopy`。准备匹配的 x64 Unicorn 2、libelf 和兼容 Godot 4.3 的 godot-cpp。[发布页](https://github.com/suzhiboy/Simlab/releases/tag/v0.34.0)提供依赖源码。将示例路径换成实际位置，在仓库根目录运行：
 
 ```powershell
 python -m pip install -r tools/requirements-debug.txt

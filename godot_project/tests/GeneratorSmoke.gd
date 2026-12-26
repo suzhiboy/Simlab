@@ -33,12 +33,30 @@ func run() -> void:
         await process_frame
     var channel = main.desk.parts.meter.channels[6]
     assert(channel.period==2000 and channel.high==700)
+    var guide = main.ui.experiments
+    main._sample()
+    assert(guide.capture.pa0.text=="1000" and guide.capture.pa6.text=="2000" and guide.capture.uart.text=="2000")
+    assert(guide.hint.text.contains("信号源") and guide.hint.text.contains("一致"))
     assert(panel.output.disabled and panel.views[6].count>1)
     assert(panel.size.y<=root.size.y)
     if "--screens" in OS.get_cmdline_user_args():
         await RenderingServer.frame_post_draw
         panel.get_texture().get_image().save_png(files.compiler.root.path_join(".build-local/Generator%d.png"%root.size.x))
     panel.hide()
+    main._stop()
+    panel.period.value = 70000
+    main._start()
+    while not main.serial_text.contains("4464 us"):
+        await process_frame
+    main._sample()
+    assert(guide.capture.pa6.text=="70000" and guide.hint.text.contains("回绕"))
+    main._stop()
+    panel.duty.value = 100
+    main._start()
+    while main.desk.parts.meter.now<5000:
+        await process_frame
+    main._sample()
+    assert(guide.hint.text.contains("恒定") and guide.capture.pa6.text=="—")
     main._stop()
     print("GENERATOR_PASS 500Hz 35% PA6 TIM3 IRQ")
     quit()
